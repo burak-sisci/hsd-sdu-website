@@ -1,0 +1,6 @@
+# Yalnızca public/ yayınlanır; tasarım kaynakları ve yerel dosyalar yüklenmez
+design/
+node_modules/
+README.md
+.env*
+.vercel/

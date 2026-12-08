@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Kırmızı hattın akışı</title>
+<script src="../../public/assets/vendor/dc-runtime/react.js"></script>
+<script src="../../public/assets/vendor/dc-runtime/react-dom.js"></script>
+<script src="../../public/assets/vendor/dc-runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Encode+Sans:wdth,wght@75..125,100..900&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+.site{--red:#C8102E;--redtx:#B90E2A;--bg:#FFFFFF;--alt:#F3F3F5;--ink:#15151A;--mut:#5A5A66;--rule:#DCDCE2;--track:#E9E9EE;--field:#FFFFFF;--fieldb:#8A8A96;
+ font-family:'Encode Sans','Segoe UI',system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--ink);background:var(--bg);min-height:100vh;display:flex;flex-direction:column;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.site[data-theme="dark"]{--redtx:#FF6A7D;--bg:#0D0D10;--alt:#17171C;--ink:#F5F5F7;--mut:#ABABB7;--rule:#2D2D35;--track:#22222A;--field:#17171C;--fieldb:#74747F;color-scheme:dark}
+.site *{box-sizing:border-box}
+.site[data-lang="tr"] .en,.site[data-lang="en"] .tr{display:none}
+.site[data-theme="light"] .drk,.site[data-theme="dark"] .lgt{display:none}
+.site img{display:block}
+.site h1,.site h2,.site h3{font-stretch:112%;font-weight:750;letter-spacing:-.022em;line-height:1.06;margin:0;text-wrap:balance}
+.site p{margin:0;text-wrap:pretty}
+.site button{font:inherit;color:inherit;cursor:pointer}
+.site :focus-visible{outline:3px solid var(--redtx);outline-offset:3px}
+.wrap{width:100%;max-width:1280px;margin:0 auto;padding-left:40px;padding-right:40px}
+.hd{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--rule)}
+.hl{width:112px;display:block}
+.hdin{display:flex;align-items:center;gap:20px;min-height:76px}
+.nav{display:flex;align-items:center;gap:4px;margin-left:auto}
+.nav a,.nav .off{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 13px;font-size:16px;font-weight:560;text-decoration:none;position:relative;white-space:nowrap}
+.nav a::after{content:"";position:absolute;left:13px;right:13px;bottom:6px;height:3px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.nav a:hover::after,.nav a[aria-current="page"]::after{transform:scaleX(1)}
+.nav .off{color:var(--mut);cursor:not-allowed}
+.soon{font-size:12.5px;font-weight:600;line-height:1;padding:5px 7px;border:1px dashed var(--fieldb);color:var(--mut)}
+.mini{display:grid;place-items:center;width:44px;height:44px;flex:none;overflow:hidden;position:relative;transition:transform .2s}
+.mini:hover{transform:translateY(-3px)}.mini:active{transform:translateY(1px)}
+.tool{display:grid;place-items:center;height:44px;min-width:44px;border:1px solid var(--rule);background:transparent;padding:0}
+.tool:hover{border-color:var(--ink)}
+.lang{display:grid;grid-template-columns:40px 40px;position:relative;width:82px}
+.lang b{font-size:14px;font-weight:700;z-index:1;transition:color .25s}
+.lang i{position:absolute;top:0;bottom:0;left:0;width:40px;background:var(--red);transition:transform .3s cubic-bezier(.3,.9,.3,1)}
+.site[data-lang="en"] .lang i{transform:translateX(40px)}
+.site[data-lang="tr"] .lang b:nth-of-type(1),.site[data-lang="en"] .lang b:nth-of-type(2){color:#fff}
+.thm{overflow:hidden;position:relative}
+.thm svg{grid-area:1/1;transition:transform .45s cubic-bezier(.3,.9,.3,1)}
+.site[data-theme="light"] .thm .moon,.site[data-theme="dark"] .thm .sun{transform:translateY(42px) rotate(60deg)}
+.burger{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 24px;font-size:17px;font-weight:650;text-decoration:none;border:2px solid var(--red);background:var(--red);color:#fff;transition:background .2s,border-color .2s,color .2s}
+.site .btn{color:#fff}.btn:hover{background:#A50C25;border-color:#A50C25}
+.site .btn.ghost{background:transparent;border-color:var(--ink);color:var(--ink)}.site .btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.site button.btn{font-weight:650;font-size:17px}
+.chv{flex:none;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+a:hover>.chv,button:hover>.chv{transform:translateX(5px)}
+.more{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:650;text-decoration:none;color:var(--redtx)}
+.site .more:hover{color:var(--redtx)}
+.row{text-decoration:none;border-top:1px solid var(--rule);transition:background .2s}
+a.row:hover{background:var(--alt)}
+.ft{border-top:1px solid var(--rule);margin-top:auto}
+.ft a{text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:36px}.ft a:hover{text-decoration:underline;text-underline-offset:5px}
+.wipe{position:fixed;inset:0 -60vw 0 -10vw;z-index:60;background:var(--red);pointer-events:none;clip-path:polygon(0 0,70% 0,100% 50%,70% 100%,0 100%,30% 50%);animation:wipe .8s cubic-bezier(.7,0,.2,1) both}
+@keyframes wipe{from{transform:translateX(-18%)}to{transform:translateX(105%)}}
+@media (max-width:1120px){.nav a,.nav .off{padding:0 9px;font-size:15px}.nav a::after{left:9px;right:9px}.nav .soon{display:none}.hdin{gap:12px}}
+@media (max-width:960px){
+ .wrap{padding-left:20px;padding-right:20px}
+ .hdin{flex-wrap:wrap;gap:8px;min-height:68px}
+ .hl{width:84px}.acts{gap:6px!important}
+ .burger{display:grid}.acts{margin-left:auto}
+ .nav{order:5;width:100%;flex-direction:column;align-items:stretch;margin:0 0 12px;border-top:1px solid var(--rule)}
+ .nav[data-open="0"]{display:none}
+ .nav a,.nav .off{min-height:52px;padding:0;font-size:18px;border-bottom:1px solid var(--rule)}.nav .soon{display:block}
+ .nav a::after{left:0;right:auto;width:40px}
+ .hdgames{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){.site *,.site *::before,.site *::after{animation:none!important;transition:none!important}}
+
+.fr{display:grid;gap:18px;align-content:start}.fr .pic{height:270px;background:#fff;border:1px solid var(--rule);position:relative;overflow:hidden}
+.fr h3{font-size:25px}.fr dl{margin:0;display:grid;grid-template-columns:92px minmax(0,1fr);gap:5px 12px;font-size:16px;line-height:1.5}.fr dt{font-weight:650}.fr dd{margin:0;color:var(--mut)}
+.pic svg{position:absolute;inset:0;width:100%;height:100%}
+.pic .ln{fill:none;stroke:#C8102E;stroke-width:8;stroke-miterlimit:8}.pic .tk{fill:none;stroke:#E1E1E8;stroke-width:8;stroke-miterlimit:8}.pic .tx{fill:#D2D2DA}
+.pic .lg{position:absolute}
+.tok{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;padding:14px 0;border-top:1px solid var(--rule);font-size:17px}
+.tok b{font-weight:650}
+</style>
+</helmet>
+<div class="site" data-theme="{{theme}}" data-lang="{{lang}}">
+<main style="padding: 72px"><h1 style="font-size: 64px">Kırmızı hattın akışı</h1><p style="margin: 18px 0 56px; font-size: 20px; color: var(--mut); max-width: 820px">Anasayfadaki hat, logonun &gt; işaretinden başlar ve her sayfanın durağından geçer. Çalışan örnek Anasayfa panosunda.</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 40px"><article class="fr"><div class="pic"><div class="lg" style="left: 128px; top: 95px; width: 244px; clip-path: inset(0 82% 0 0)"><img src="../../public/assets/img/hsd-logo.png" alt="" style="width: 100%; height: auto"></div><div class="lg" style="left: 78px; top: 95px; width: 244px; opacity: .35; clip-path: inset(0 18% 0 18%)"><img src="../../public/assets/img/hsd-logo.png" alt="" style="width: 100%; height: auto"></div><div class="lg" style="left: 28px; top: 95px; width: 244px; clip-path: inset(0 0 0 82%)"><img src="../../public/assets/img/hsd-logo.png" alt="" style="width: 100%; height: auto"></div><svg viewBox="0 0 400 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M108 210H44M56 202 44 210 56 218M292 210H356M344 202 356 210 344 218" fill="none" stroke="#5A5A66" stroke-width="3"></path></svg></div><h3>1. Parantezler açılır</h3><dl><dt>Tetikleyici</dt><dd>Sayfa yüklenir</dd><dt>Süre</dt><dd>700 ms, harfler 120 ms sonra</dd><dt>Eğri</dt><dd>cubic-bezier(.2, .9, .2, 1)</dd><dt>Ne olur</dt><dd>Logonun &lt; ve &gt; işaretleri ortadan iki yana açılır, HSD aralarında belirir. Son kare logonun özgün halidir.</dd></dl></article><article class="fr"><div class="pic"><div class="lg" style="left: 28px; top: 50px; width: 190px"><img src="../../public/assets/img/hsd-logo.png" alt="" style="width: 100%; height: auto"></div><svg viewBox="0 0 400 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="tk" d="M217 70 372 148 180 244"></path><path class="ln" d="M217 70 340 132"></path><circle cx="340" cy="132" r="9" fill="#C8102E"></circle></svg></div><h3>2. Hat logodan çıkar</h3><dl><dt>Tetikleyici</dt><dd>Yüklemeden 600 ms sonra</dd><dt>Süre</dt><dd>Yaklaşık 1,2 sn</dd><dt>Eğri</dt><dd>Her karede kalan yolun %9&#39;u</dd><dt>Ne olur</dt><dd>Kırmızı hat &gt; işaretinin ucundan başlar, logonun eğimiyle sağ kenara iner. Gidilecek yol soluk gri durur.</dd></dl></article><article class="fr"><div class="pic"><svg viewBox="0 0 400 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="tk" d="M150 22 360 70 40 130 360 190 40 250"></path><path class="ln" d="M150 22 360 70 40 130 250 169.4"></path><rect x="14" y="62" width="372" height="180" fill="none" stroke="#15151A" stroke-width="3"></rect><path d="M14 170H386" stroke="#15151A" stroke-width="2" stroke-dasharray="7 6"></path><circle cx="250" cy="169.4" r="9" fill="#C8102E"></circle></svg></div><h3>3. Kaydırma hattı sürer</h3><dl><dt>Tetikleyici</dt><dd>Sayfa kaydırılır</dd><dt>Süre</dt><dd>Kaydırmaya bağlı, süresiz</dd><dt>Eğri</dt><dd>Her karede kalan yolun %9&#39;u</dd><dt>Ne olur</dt><dd>Hattın başı ekranın %60 çizgisini izler. Sayfa sonuna yaklaşırken %100&#39;e iner. Geri kaydırınca hat da geri çekilir.</dd></dl></article><article class="fr"><div class="pic"><svg viewBox="0 0 400 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(70 135)"><circle r="14" fill="#fff" stroke="#D2D2DA" stroke-width="6"></circle></g><g transform="translate(160 135)"><circle r="28" fill="#fff" stroke="#C8102E" stroke-width="6"></circle><circle r="14" fill="#C8102E"></circle></g><g transform="translate(250 135)"><circle r="22" fill="#fff" stroke="#C8102E" stroke-width="6"></circle><circle r="10" fill="#C8102E"></circle></g><path d="M96 135h22M200 135h18" stroke="#5A5A66" stroke-width="3"></path><rect x="296" y="96" width="84" height="20" fill="#15151A"></rect><rect class="tx" x="296" y="128" width="70" height="9"></rect><rect class="tx" x="296" y="146" width="80" height="9"></rect><rect x="296" y="168" width="40" height="9" fill="#C8102E"></rect></svg></div><h3>4. Durak yanar</h3><dl><dt>Tetikleyici</dt><dd>Hat durağa ulaşır</dd><dt>Süre</dt><dd>Durak 350 ms, içerik 600 ms</dd><dt>Eğri</dt><dd>cubic-bezier(.3, 1.8, .5, 1)</dd><dt>Ne olur</dt><dd>Gri halka büyüyüp kırmızıya döner. Sayfa tanıtımı 40 px yandan yerine kayar, görünürlüğü %25&#39;ten %100&#39;e çıkar.</dd></dl></article><article class="fr"><div class="pic"><svg viewBox="0 0 400 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="ln" d="M60 10 200 60V270"></path><path class="ln" d="M200 136 170 152M200 136 230 152"></path><rect x="24" y="90" width="146" height="124" fill="#35178A"></rect><rect x="38" y="140" width="54" height="24" fill="#FF6B5E"></rect><rect x="100" y="140" width="54" height="24" fill="#4DB8FF"></rect><rect x="38" y="172" width="54" height="24" fill="#FFC93C"></rect><rect x="100" y="172" width="54" height="24" fill="#3DDC97"></rect><rect x="230" y="90" width="146" height="124" fill="#1A1838"></rect><circle cx="340" cy="126" r="18" fill="#F3D890"></circle><path d="M230 214V186L256 162 282 186V192H306V176L328 158 350 176V192H376V214Z" fill="#0A0918"></path><rect x="249" y="184" width="14" height="16" fill="#F7B733"></rect></svg></div><h3>5. Hat çatallanır</h3><dl><dt>Tetikleyici</dt><dd>Hat oyun bölümüne ulaşır</dd><dt>Süre</dt><dd>500 ms, 100 ms gecikme</dd><dt>Eğri</dt><dd>ease-out</dd><dt>Ne olur</dt><dd>Dikey hattan iki kol ayrılır ve oyun butonlarına değer. Butonlar 40 px aşağıdan yerine çıkar. Projeler kolu kesik gri kalır.</dd></dl></article><article class="fr"><div class="pic"><svg viewBox="0 0 400 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="ln" d="M200 0V150"></path><rect y="146" width="400" height="124" fill="#C8102E"></rect><rect x="34" y="192" width="150" height="26" fill="#fff"></rect><rect x="290" y="188" width="76" height="34" fill="#fff"></rect></svg></div><h3>6. Hat bloğa dökülür</h3><dl><dt>Tetikleyici</dt><dd>Sayfa sonuna gelinir</dd><dt>Süre</dt><dd>Kaydırmaya bağlı</dd><dt>Eğri</dt><dd>Her karede kalan yolun %9&#39;u</dd><dt>Ne olur</dt><dd>Hat son bölümün kırmızı zeminiyle birleşir. 46 px uzunluğunda beyaz bir ışık 9 sn&#39;de bir hattı baştan sona dolaşır.</dd></dl></article></div>
+<h2 style="font-size: 46px; margin: 88px 0 36px">Sayfalar arası geçiş</h2><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 40px"><article class="fr"><div class="pic"><svg viewBox="0 0 400 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="30" y="26" width="120" height="22" fill="#15151A"></rect><rect class="tx" x="30" y="66" width="180" height="10"></rect><rect class="tx" x="30" y="86" width="150" height="10"></rect><path d="M-190 0H-30L50 135-30 270H-190Z" fill="#C8102E"></path></svg></div><h3>Geçiş A. Parantez girer</h3><dl><dt>Tetikleyici</dt><dd>Bir iç sayfa bağlantısına tıklanır</dd><dt>Süre</dt><dd>0 ile 400 ms arası</dd><dt>Eğri</dt><dd>cubic-bezier(.7, 0, .2, 1)</dd><dt>Ne olur</dt><dd>&gt; biçimli kırmızı panel soldan girer ve ekranı kaplar.</dd></dl></article><article class="fr"><div class="pic"><svg viewBox="0 0 400 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="270" fill="#C8102E"></rect></svg></div><h3>Geçiş B. Sayfa değişir</h3><dl><dt>Tetikleyici</dt><dd>Ekran tamamen kırmızı</dd><dt>Süre</dt><dd>400. ms</dd><dt>Eğri</dt><dd>Yok</dd><dt>Ne olur</dt><dd>Yeni sayfa panelin arkasında yüklenir. Yükleme uzarsa panel bekler, boş ekran görünmez.</dd></dl></article><article class="fr"><div class="pic"><svg viewBox="0 0 400 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="30" y="26" width="120" height="22" fill="#15151A"></rect><rect class="tx" x="30" y="66" width="180" height="10"></rect><rect class="tx" x="30" y="86" width="150" height="10"></rect><path d="M120 0H420V270H120L230 135Z" fill="#C8102E"></path><path class="ln" d="M240 0 372 135" style="opacity:0"></path></svg></div><h3>Geçiş C. Panel çıkar</h3><dl><dt>Tetikleyici</dt><dd>Yeni sayfa hazır</dd><dt>Süre</dt><dd>400 ile 800 ms arası</dd><dt>Eğri</dt><dd>cubic-bezier(.7, 0, .2, 1)</dd><dt>Ne olur</dt><dd>Panel sağdan çıkar. Ardından sayfa başlığının yanındaki kırmızı kol 1 sn içinde çizilir.</dd></dl></article></div>
+<h2 style="font-size: 46px; margin: 88px 0 28px">Kodlarken</h2>
+<div class="tok"><b>Hat</b><span>Tek bir SVG path, 10 px, #C8102E, köşeler sivri. Köşe noktaları durakların ekrandaki yerinden hesaplanır, pencere boyutu değişince yenilenir.</span></div>
+<div class="tok"><b>960 px ve altı</b><span>Hat sağ kenarda düz iner, duraklar sağda dizilir, çatal ve kesik kol gizlenir.</span></div>
+<div class="tok"><b>Azaltılmış hareket</b><span>prefers-reduced-motion açıksa hat baştan çizili, bütün duraklar yanık gelir. Sayfa geçişi ve döngüler kapanır.</span></div>
+<div class="tok"><b>Tema ve dil</b><span>İlk açılışta tema cihazdan, dil Türkçe. Seçim tarayıcıda saklanır. Dil düğmesindeki kırmızı zemin 300 ms&#39;de kayar, güneş ve ay 450 ms&#39;de yer değiştirir.</span></div>
+</main>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["auto","light","dark"],"default":"light"},"$preview":{"width":1440,"height":2545}}'>
+class Component extends DCLogic {
+  startTheme = 'light';
+  startLang = 'tr';
+  state = { theme: null, lang: null, menu: false, entering: false };
+  save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  baseMount() {
+    const p = this.props.theme || this.startTheme;
+    const dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
+    const theme = p !== 'auto' ? p : (this.load('hsd-theme') || (dark ? 'dark' : 'light'));
+    const lang = this.startLang || this.load('hsd-lang') || 'tr';
+    const nav = Number(this.load('hsd-nav') || 0);
+    const entering = Date.now() - nav < 2500;
+    this.setState({ theme, lang, entering });
+    if (entering) { this.save('hsd-nav', '0'); this.tWipe = setTimeout(() => this.setState({ entering: false }), 900); }
+    this.onNav = (e) => { const a = e.target.closest && e.target.closest('a[href$=".html"]'); if (a) this.save('hsd-nav', String(Date.now())); };
+    document.addEventListener('click', this.onNav, true);
+  }
+  baseUnmount() { clearTimeout(this.tWipe); document.removeEventListener('click', this.onNav, true); }
+  baseVals() {
+    const pt = this.props.theme;
+    if (pt !== this.seenProp) { this.seenProp = pt; if (pt && pt !== 'auto') this.state.theme = pt; }
+    const theme = this.state.theme || (this.startTheme === 'auto' ? 'light' : this.startTheme);
+    const lang = this.state.lang || this.startLang || 'tr', tr = lang === 'tr';
+    return { theme, lang, entering: !!this.state.entering, menuOpen: this.state.menu ? '1' : '0',
+      langLabel: tr ? 'Switch to English' : 'Türkçeye geç',
+      themeLabel: theme === 'dark' ? (tr ? 'Aydınlık temaya geç' : 'Switch to light theme') : (tr ? 'Karanlık temaya geç' : 'Switch to dark theme'),
+      menuLabel: tr ? 'Menüyü aç veya kapat' : 'Open or close the menu',
+      toggleLang: () => { const n = tr ? 'en' : 'tr'; this.save('hsd-lang', n); this.setState({ lang: n }); },
+      toggleTheme: () => { const n = theme === 'dark' ? 'light' : 'dark'; this.save('hsd-theme', n); this.setState({ theme: n }); },
+      toggleMenu: () => this.setState({ menu: !this.state.menu }) };
+  }
+  componentDidMount() { this.baseMount(); }
+  componentWillUnmount() { this.baseUnmount(); }
+  renderVals() { return this.baseVals(); }
+}
+</script>
+</body>
+</html>

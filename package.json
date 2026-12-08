@@ -1,0 +1,13 @@
+{
+  "name": "hsd-sdu-website",
+  "version": "0.1.0",
+  "private": true,
+  "description": "HSD SDÜ (Huawei Student Developers) topluluk web sitesi",
+  "scripts": {
+    "dev": "serve public --listen 3000",
+    "start": "serve public --listen 3000"
+  },
+  "devDependencies": {
+    "serve": "^14.2.4"
+  }
+}

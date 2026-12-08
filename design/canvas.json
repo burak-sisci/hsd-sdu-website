@@ -1,0 +1,128 @@
+{
+  "artboards": [
+    {
+      "file": "../public/index.html",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 3862,
+      "title": "Anasayfa",
+      "expand": "fill",
+      "page": "site",
+      "is_interactive": true
+    },
+    {
+      "file": "../public/duyurular.html",
+      "x": 1360,
+      "y": 0,
+      "w": 1280,
+      "h": 2112,
+      "title": "Duyurular",
+      "expand": "fill",
+      "page": "site",
+      "is_interactive": true
+    },
+    {
+      "file": "../public/bulten.html",
+      "x": 2720,
+      "y": 0,
+      "w": 1280,
+      "h": 1670,
+      "title": "Bülten",
+      "expand": "fill",
+      "page": "site",
+      "is_interactive": true
+    },
+    {
+      "file": "../public/ekibimiz.html",
+      "x": 4080,
+      "y": 0,
+      "w": 1280,
+      "h": 2414,
+      "title": "Ekibimiz",
+      "expand": "fill",
+      "page": "site",
+      "is_interactive": true
+    },
+    {
+      "file": "../public/iletisim.html",
+      "x": 5440,
+      "y": 0,
+      "w": 1280,
+      "h": 1420,
+      "title": "İletişim",
+      "expand": "fill",
+      "page": "site",
+      "is_interactive": true
+    },
+    {
+      "file": "../public/projeler.html",
+      "x": 6800,
+      "y": 0,
+      "w": 1280,
+      "h": 846,
+      "title": "Projeler (pasif)",
+      "expand": "fill",
+      "page": "site",
+      "is_interactive": true
+    },
+    {
+      "file": "artboards/Anasayfa-Karanlik-EN.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 3862,
+      "title": "Anasayfa, karanlık tema, İngilizce",
+      "expand": "fill",
+      "page": "tema",
+      "is_interactive": true
+    },
+    {
+      "file": "artboards/Anasayfa-Mobil.dc.html",
+      "x": 1360,
+      "y": 0,
+      "w": 390,
+      "h": 4523,
+      "title": "Anasayfa, mobil",
+      "expand": "fill",
+      "page": "tema",
+      "is_interactive": true
+    },
+    {
+      "file": "artboards/Akis-Panosu.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 2545,
+      "title": "Kırmızı hattın akışı",
+      "page": "anim"
+    },
+    {
+      "file": "artboards/Oyun-Butonlari.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 2188,
+      "title": "Oyun butonları",
+      "page": "anim"
+    }
+  ],
+  "launch": {
+    "view": "canvas",
+    "page": "site"
+  },
+  "pages": [
+    {
+      "id": "site",
+      "name": "Site"
+    },
+    {
+      "id": "tema",
+      "name": "Karanlık tema ve mobil"
+    },
+    {
+      "id": "anim",
+      "name": "Animasyonlar"
+    }
+  ]
+}

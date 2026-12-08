@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#fff"/>
+  <path d="M10 22 3 32l7 10" fill="none" stroke="#c8102e" stroke-width="4.5" stroke-linecap="square"/>
+  <path d="M54 22l7 10-7 10" fill="none" stroke="#c8102e" stroke-width="4.5" stroke-linecap="square"/>
+  <text x="32" y="39.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" letter-spacing="-1" fill="#000">HSD</text>
+</svg>

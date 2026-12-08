@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>HSD SDÜ, mobil</title>
+<script src="../../public/assets/vendor/dc-runtime/react.js"></script>
+<script src="../../public/assets/vendor/dc-runtime/react-dom.js"></script>
+<script src="../../public/assets/vendor/dc-runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Encode+Sans:wdth,wght@75..125,100..900&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+.site{--red:#C8102E;--redtx:#B90E2A;--bg:#FFFFFF;--alt:#F3F3F5;--ink:#15151A;--mut:#5A5A66;--rule:#DCDCE2;--track:#E9E9EE;--field:#FFFFFF;--fieldb:#8A8A96;
+ font-family:'Encode Sans','Segoe UI',system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--ink);background:var(--bg);min-height:100vh;display:flex;flex-direction:column;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.site[data-theme="dark"]{--redtx:#FF6A7D;--bg:#0D0D10;--alt:#17171C;--ink:#F5F5F7;--mut:#ABABB7;--rule:#2D2D35;--track:#22222A;--field:#17171C;--fieldb:#74747F;color-scheme:dark}
+.site *{box-sizing:border-box}
+.site[data-lang="tr"] .en,.site[data-lang="en"] .tr{display:none}
+.site[data-theme="light"] .drk,.site[data-theme="dark"] .lgt{display:none}
+.site img{display:block}
+.site h1,.site h2,.site h3{font-stretch:112%;font-weight:750;letter-spacing:-.022em;line-height:1.06;margin:0;text-wrap:balance}
+.site p{margin:0;text-wrap:pretty}
+.site button{font:inherit;color:inherit;cursor:pointer}
+.site :focus-visible{outline:3px solid var(--redtx);outline-offset:3px}
+.wrap{width:100%;max-width:1280px;margin:0 auto;padding-left:40px;padding-right:40px}
+.hd{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--rule)}
+.hl{width:112px;display:block}
+.hdin{display:flex;align-items:center;gap:20px;min-height:76px}
+.nav{display:flex;align-items:center;gap:4px;margin-left:auto}
+.nav a,.nav .off{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 13px;font-size:16px;font-weight:560;text-decoration:none;position:relative;white-space:nowrap}
+.nav a::after{content:"";position:absolute;left:13px;right:13px;bottom:6px;height:3px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.nav a:hover::after,.nav a[aria-current="page"]::after{transform:scaleX(1)}
+.nav .off{color:var(--mut);cursor:not-allowed}
+.soon{font-size:12.5px;font-weight:600;line-height:1;padding:5px 7px;border:1px dashed var(--fieldb);color:var(--mut)}
+.mini{display:grid;place-items:center;width:44px;height:44px;flex:none;overflow:hidden;position:relative;transition:transform .2s}
+.mini:hover{transform:translateY(-3px)}.mini:active{transform:translateY(1px)}
+.tool{display:grid;place-items:center;height:44px;min-width:44px;border:1px solid var(--rule);background:transparent;padding:0}
+.tool:hover{border-color:var(--ink)}
+.lang{display:grid;grid-template-columns:40px 40px;position:relative;width:82px}
+.lang b{font-size:14px;font-weight:700;z-index:1;transition:color .25s}
+.lang i{position:absolute;top:0;bottom:0;left:0;width:40px;background:var(--red);transition:transform .3s cubic-bezier(.3,.9,.3,1)}
+.site[data-lang="en"] .lang i{transform:translateX(40px)}
+.site[data-lang="tr"] .lang b:nth-of-type(1),.site[data-lang="en"] .lang b:nth-of-type(2){color:#fff}
+.thm{overflow:hidden;position:relative}
+.thm svg{grid-area:1/1;transition:transform .45s cubic-bezier(.3,.9,.3,1)}
+.site[data-theme="light"] .thm .moon,.site[data-theme="dark"] .thm .sun{transform:translateY(42px) rotate(60deg)}
+.burger{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 24px;font-size:17px;font-weight:650;text-decoration:none;border:2px solid var(--red);background:var(--red);color:#fff;transition:background .2s,border-color .2s,color .2s}
+.site .btn{color:#fff}.btn:hover{background:#A50C25;border-color:#A50C25}
+.site .btn.ghost{background:transparent;border-color:var(--ink);color:var(--ink)}.site .btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.site button.btn{font-weight:650;font-size:17px}
+.chv{flex:none;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+a:hover>.chv,button:hover>.chv{transform:translateX(5px)}
+.more{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:650;text-decoration:none;color:var(--redtx)}
+.site .more:hover{color:var(--redtx)}
+.row{text-decoration:none;border-top:1px solid var(--rule);transition:background .2s}
+a.row:hover{background:var(--alt)}
+.ft{border-top:1px solid var(--rule);margin-top:auto}
+.ft a{text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:36px}.ft a:hover{text-decoration:underline;text-underline-offset:5px}
+.wipe{position:fixed;inset:0 -60vw 0 -10vw;z-index:60;background:var(--red);pointer-events:none;clip-path:polygon(0 0,70% 0,100% 50%,70% 100%,0 100%,30% 50%);animation:wipe .8s cubic-bezier(.7,0,.2,1) both}
+@keyframes wipe{from{transform:translateX(-18%)}to{transform:translateX(105%)}}
+@media (max-width:1120px){.nav a,.nav .off{padding:0 9px;font-size:15px}.nav a::after{left:9px;right:9px}.nav .soon{display:none}.hdin{gap:12px}}
+@media (max-width:960px){
+ .wrap{padding-left:20px;padding-right:20px}
+ .hdin{flex-wrap:wrap;gap:8px;min-height:68px}
+ .hl{width:84px}.acts{gap:6px!important}
+ .burger{display:grid}.acts{margin-left:auto}
+ .nav{order:5;width:100%;flex-direction:column;align-items:stretch;margin:0 0 12px;border-top:1px solid var(--rule)}
+ .nav[data-open="0"]{display:none}
+ .nav a,.nav .off{min-height:52px;padding:0;font-size:18px;border-bottom:1px solid var(--rule)}.nav .soon{display:block}
+ .nav a::after{left:0;right:auto;width:40px}
+ .hdgames{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){.site *,.site *::before,.site *::after{animation:none!important;transition:none!important}}
+
+.game{position:relative;display:flex;flex-direction:column;justify-content:space-between;height:400px;overflow:hidden;text-decoration:none;isolation:isolate;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.site .game{color:#fff}
+.game:hover,.game.is-hover{transform:translateY(-8px)}
+.game:active,.game.is-press{transform:translateY(4px) scale(.985);transition-duration:.08s}
+.game h3{font-size:clamp(34px,3.4vw,46px);font-weight:800}
+.kh{background:#35178A;box-shadow:0 10px 0 #210B5C}
+.kh:hover,.kh.is-hover{box-shadow:0 20px 0 #210B5C}.kh:active,.kh.is-press{box-shadow:0 3px 0 #210B5C}
+.kh .bar{position:absolute;left:0;top:0;height:10px;width:100%;background:#FFC93C;transform-origin:left;animation:drain 5s linear infinite}
+@keyframes drain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.cnt{width:72px;height:72px;border-radius:50%;border:5px solid #FFC93C;overflow:hidden;flex:none;font-weight:800;font-size:32px;line-height:62px;text-align:center}
+.cnt span{display:block;animation:count 5s steps(5) infinite}
+@keyframes count{to{transform:translateY(-310px)}}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ans div{height:68px;display:flex;align-items:center;gap:14px;padding:0 18px;color:#17093F;font-weight:800;font-size:26px;position:relative;animation:hop 5s cubic-bezier(.3,.9,.3,1) infinite}
+.ans div u{height:10px;background:#17093F;opacity:.28;display:block}
+.ans div:nth-child(2){animation-delay:.16s}.ans div:nth-child(3){animation-delay:.32s}.ans div:nth-child(4){animation-delay:.48s}
+@keyframes hop{0%,8%,100%{transform:none}4%{transform:translateY(-9px)}}
+.ans svg{position:absolute;right:16px;opacity:0;transform:scale(.2) rotate(-30deg);transition:all .3s cubic-bezier(.3,1.7,.5,1)}
+.kh:hover .ans div,.kh.is-hover .ans div{animation:pop .42s cubic-bezier(.3,1.6,.5,1) backwards;transition:opacity .3s .7s,transform .3s .7s}
+.kh:hover .ans div:nth-child(2),.kh.is-hover .ans div:nth-child(2){animation-delay:.09s}
+.kh:hover .ans div:nth-child(3),.kh.is-hover .ans div:nth-child(3){animation-delay:.18s}
+.kh:hover .ans div:nth-child(4),.kh.is-hover .ans div:nth-child(4){animation-delay:.27s}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+.kh:hover .ans div:not(.ok),.kh.is-hover .ans div:not(.ok){opacity:.38}
+.kh:hover .ans .ok,.kh.is-hover .ans .ok{transform:scale(1.05)}
+.kh:hover .ans svg,.kh.is-hover .ans svg{opacity:1;transform:none;transition-delay:.8s}
+.cf{position:absolute;left:72%;top:60%;width:12px;height:12px;opacity:0;z-index:2}
+.kh:hover .cf,.kh.is-hover .cf{animation:burst .9s .85s cubic-bezier(.1,.7,.4,1) both}
+@keyframes burst{0%{opacity:0;transform:none}10%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(340deg)}}
+.c0{--x:-120px;--y:-150px;background:#FFC93C}.c1{--x:-40px;--y:-190px;background:#FF6B5E}.c2{--x:50px;--y:-170px;background:#4DB8FF}.c3{--x:110px;--y:-120px;background:#3DDC97}.c4{--x:-170px;--y:-60px;background:#fff}.c5{--x:130px;--y:-30px;background:#FFC93C}
+.vk{background:#1A1838;box-shadow:0 10px 0 #0A0918;transition:transform .25s,box-shadow .25s,background .7s}
+.vk:hover,.vk.is-hover{background:#3A0713;box-shadow:0 20px 0 #0A0918}.vk:active,.vk.is-press{box-shadow:0 3px 0 #0A0918}
+.vk .scene{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.vk .mn{fill:#F3D890;transition:fill .7s,transform .9s cubic-bezier(.3,.8,.3,1);transform-box:fill-box;transform-origin:center}
+.vk:hover .mn,.vk.is-hover .mn{fill:#E0203F;transform:translateY(10px) scale(1.18)}
+.vk .wn{fill:#F7B733;transition:fill .12s}
+.vk .w3{animation:flick 4.5s steps(1) infinite}
+@keyframes flick{0%,62%,68%,100%{opacity:1}60%,66%{opacity:.25}}
+.vk:hover .wn,.vk.is-hover .wn{fill:#0A0918;animation:none}
+.vk:hover .w2,.vk.is-hover .w2{transition-delay:.14s}.vk:hover .w3,.vk.is-hover .w3{transition-delay:.28s}.vk:hover .w4,.vk.is-hover .w4{transition-delay:.42s}.vk:hover .w5,.vk.is-hover .w5{transition-delay:.56s}
+.vk .eyes{opacity:0;transition:opacity .15s}
+.vk:hover .eyes,.vk.is-hover .eyes{opacity:1;transition-delay:.8s}
+.vk .eyes path{transform-box:fill-box;transform-origin:center;animation:blink 2.6s infinite}
+@keyframes blink{0%,88%,100%{transform:none}93%{transform:scaleY(.08)}}
+.bat{animation:fly 11s linear infinite}.bat.b2{animation-duration:15s;animation-delay:-6s}.bat.b3{animation-duration:13s;animation-delay:-10s}
+.vk:hover .bat,.vk.is-hover .bat{animation-name:fly,swoop;animation-duration:11s,1.1s;animation-timing-function:linear,ease-in-out;animation-iteration-count:infinite;animation-direction:normal,alternate;animation-composition:replace,add}
+@keyframes fly{from{transform:translateX(-80px)}to{transform:translateX(640px)}}
+@keyframes swoop{from{transform:translateY(-10px)}to{transform:translateY(26px)}}
+.bat path{fill:#0A0918;transform-box:fill-box;transform-origin:center;animation:flap .32s ease-in-out infinite alternate}
+@keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(.35)}}
+.line2{display:grid}.line2>span{grid-area:1/1;transition:opacity .35s,transform .35s}
+.line2 .n{opacity:0;transform:translateY(10px)}
+.vk:hover .line2 .d,.vk.is-hover .line2 .d{opacity:0;transform:translateY(-10px)}
+.vk:hover .line2 .n,.vk.is-hover .line2 .n{opacity:1;transform:none;transition-delay:.5s}
+
+.flow{position:relative}
+.route{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:0;pointer-events:none}
+.route path{fill:none;stroke-width:10;stroke-linejoin:miter;stroke-miterlimit:8}
+.route .trk{stroke:var(--track)}.route .ink{stroke:var(--red)}
+.route .pls{stroke:#fff;stroke-width:4;stroke-dasharray:46 99999;animation:pulse 9s linear infinite}
+@keyframes pulse{from{stroke-dashoffset:46}to{stroke-dashoffset:calc(var(--len,5200)*-1px)}}
+.hero{position:relative;z-index:1;padding-top:84px;min-height:700px}
+.mark{position:relative;width:min(600px,100%)}
+.mark span{display:block}.mark .p1{clip-path:inset(0 82% 0 0)}.mark .p2{clip-path:inset(0 18% 0 18%);}.mark .p3{clip-path:inset(0 0 0 82%)}
+.mark .p1,.mark .p3{position:absolute;inset:0}
+.mark .p1{animation:opl .7s cubic-bezier(.2,.9,.2,1) backwards}.mark .p3{animation:opr .7s cubic-bezier(.2,.9,.2,1) backwards}.mark .p2{animation:opm .5s .12s backwards}
+@keyframes opl{from{transform:translateX(38%);opacity:0}}@keyframes opr{from{transform:translateX(-38%);opacity:0}}@keyframes opm{from{opacity:0}}
+.stop{position:relative;z-index:1;min-height:560px;display:flex;align-items:center}
+.stop>div{width:46%}
+.stop.r>div{margin-left:auto}
+.node{position:absolute;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;background:var(--red);border:8px solid var(--bg);box-shadow:0 0 0 5px var(--red);transition:transform .35s cubic-bezier(.3,1.8,.5,1),background .3s,box-shadow .3s}
+.stop.r .node{left:-17px}.stop.l .node{right:-17px}
+.node[data-on="0"]{transform:scale(.62);background:var(--bg);box-shadow:0 0 0 5px var(--track)}
+.lit{transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.lit[data-on="0"]{opacity:.25}
+.stop.r .lit[data-on="0"]{transform:translateX(40px)}.stop.l .lit[data-on="0"]{transform:translateX(-40px)}
+.ttl{display:inline-flex;align-items:center;gap:14px;text-decoration:none}
+.ttl .chv{color:var(--red)}
+.gm{position:relative;z-index:1;padding-top:96px}
+.gmg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:132px}
+.fork{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:132px}
+.fork path{fill:none;stroke:var(--red);stroke-width:10;transition:stroke-dashoffset .5s .1s ease-out;stroke-dasharray:80}
+.lit[data-on="0"] .fork path{stroke-dashoffset:80}
+.gm .lit[data-on="0"]{transform:translateY(40px)}
+.prj{position:relative;z-index:1;min-height:300px;display:flex;align-items:center}
+.prj>div{width:calc(50% - 66px);margin-left:auto}
+.dash{position:absolute;left:50%;top:50%;height:10px;width:48px;margin-top:-5px;background:repeating-linear-gradient(90deg,var(--fieldb) 0 10px,transparent 10px 18px)}
+.end{position:relative;z-index:2;background:var(--red);color:#fff}
+@media (max-width:960px){
+ .hero{padding-top:44px;min-height:0;padding-bottom:40px}
+ .mark{width:calc(100% - 34px)}
+ .stop{min-height:0;padding:56px 0}.stop>div{width:auto;flex:1;margin-right:44px;min-width:0}.stop.r>div{margin-left:0}
+ .stop.r .node,.stop.l .node{left:auto;right:-17px;top:84px}
+ .stop .lit[data-on="0"]{transform:translateX(-24px)!important}
+ .gm{padding-top:32px}.gmg{grid-template-columns:minmax(0,1fr);gap:34px;margin-right:44px}.fork,.dash{display:none}
+ .game{height:380px}
+ .prj{min-height:0;padding:64px 44px 56px 0}.prj>div{width:auto;margin:0}
+ .herotx{padding-right:44px}
+}
+</style>
+</helmet>
+<div class="site" data-theme="{{theme}}" data-lang="{{lang}}">
+<header class="hd"><div class="wrap hdin">
+<a href="../../public/index.html" aria-label="HSD SDÜ" style="display: flex; align-items: center; gap: 12px; text-decoration: none; min-height: 44px"><span class="hl"><img class="lgt" src="../../public/assets/img/hsd-logo.png" alt="HSD, Huawei Student Developers" style="width: 100%; height: auto; "><img class="drk" src="../../public/assets/img/hsd-logo-white.png" alt="HSD, Huawei Student Developers" style="width: 100%; height: auto; "></span><span style="width: 1px; height: 30px; background: var(--rule)"></span><span style="font-weight: 750; font-size: 19px; font-stretch: 112%">SDÜ</span></a>
+<nav class="nav" data-open="{{menuOpen}}" aria-label="Menü"><a href="../../public/duyurular.html"><span class="tr">Duyurular</span><span class="en" lang="en">Announcements</span></a><a href="../../public/bulten.html"><span class="tr">Bülten</span><span class="en" lang="en">Newsletter</span></a><a href="../../public/ekibimiz.html"><span class="tr">Ekibimiz</span><span class="en" lang="en">Our team</span></a><span class="off" aria-disabled="true"><span class="tr">Projeler</span><span class="en" lang="en">Projects</span><span class="soon"><span class="tr">Yakında</span><span class="en" lang="en">Soon</span></span></span><a href="../../public/iletisim.html"><span class="tr">İletişim</span><span class="en" lang="en">Contact</span></a></nav>
+<div class="acts" style="display: flex; align-items: center; gap: 8px">
+<span class="hdgames" style="display: flex; gap: 8px"><a class="mini" href="https://hsd-sdu-quizz.vercel.app/" target="_blank" rel="noopener" aria-label="Kahoot" title="Kahoot" style="background: #35178A"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="14" stroke="#FFC93C" stroke-width="4" stroke-dasharray="66 22" transform="rotate(-90 17 17)"></circle><path d="M12.5 13.5C12.5 8.5 21.5 8.5 21.5 13.5C21.5 16.5 17 16.5 17 20" stroke="#FFFFFF" stroke-width="3"></path><rect x="15.5" y="22.5" width="3" height="3" fill="#FFFFFF"></rect></svg></a><a class="mini" href="https://vampir-koylu-oyun.fly.dev/" target="_blank" rel="noopener" aria-label="Vampir Köylü" title="Vampir Köylü" style="background: #1A1838"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44"><circle cx="29" cy="15" r="8" fill="#F3D890"></circle><path d="M0 44V32L10 22 20 32V35H26V30L33 24 40 30V35H44V44Z" fill="#0A0918"></path><rect x="7" y="31" width="6" height="7" fill="#F7B733"></rect></svg></a></span>
+<button class="tool lang" type="button" onClick="{{toggleLang}}" aria-label="{{langLabel}}"><i></i><b>TR</b><b>EN</b></button>
+<button class="tool thm" type="button" onClick="{{toggleTheme}}" aria-label="{{themeLabel}}"><svg class="sun" aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="4"></circle><path d="M11 1v3M11 18v3M1 11h3M18 11h3M4 4l2 2M16 16l2 2M4 18l2-2M16 6l2-2"></path></svg><svg class="moon" aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M18.5 13.5A8 8 0 0 1 8.5 3.5a8 8 0 1 0 10 10Z"></path></svg></button>
+<button class="tool burger" type="button" onClick="{{toggleMenu}}" aria-label="{{menuLabel}}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 6h18M2 11h18M2 16h18"></path></svg></button>
+</div></div></header><main class="flow" data-flow>
+<svg class="route" aria-hidden="true"><path class="trk" d="M333 77.4L370 95.9L370 3558"></path><path class="ink" d="M333 77.4L370 95.9L370 3558"></path><path class="pls" d="M333 77.4L370 95.9L370 3558"></path></svg>
+<section class="wrap hero">
+<div class="mark" data-mark><span class="p1" aria-hidden="true"><img class="lgt" src="../../public/assets/img/hsd-logo.png" alt="HSD, Huawei Student Developers" style="width: 100%; height: auto; "><img class="drk" src="../../public/assets/img/hsd-logo-white.png" alt="HSD, Huawei Student Developers" style="width: 100%; height: auto; "></span><span class="p2"><img class="lgt" src="../../public/assets/img/hsd-logo.png" alt="HSD, Huawei Student Developers" style="width: 100%; height: auto; "><img class="drk" src="../../public/assets/img/hsd-logo-white.png" alt="HSD, Huawei Student Developers" style="width: 100%; height: auto; "></span><span class="p3" aria-hidden="true"><img class="lgt" src="../../public/assets/img/hsd-logo.png" alt="HSD, Huawei Student Developers" style="width: 100%; height: auto; "><img class="drk" src="../../public/assets/img/hsd-logo-white.png" alt="HSD, Huawei Student Developers" style="width: 100%; height: auto; "></span></div>
+<div class="herotx" style="max-width: 640px; margin-top: 52px; display: grid; gap: 22px">
+<h1 style="font-size: clamp(34px, 3.75vw, 48px)"><span class="tr">Merakını getir,<br>gerisini birlikte yazalım.</span><span class="en" lang="en">Bring your curiosity.<br>We'll write the rest together.</span></h1>
+<p style="font-size: 19px; color: var(--mut); max-width: 580px"><span class="tr">HSD SDÜ, Süleyman Demirel Üniversitesi'nin Huawei Student Developers topluluğu. Atölyelerde öğreniyor, hackathonlarda üretiyor, oyun gecelerinde tanışıyoruz.</span><span class="en" lang="en">HSD SDÜ is the Huawei Student Developers community at Süleyman Demirel University. We learn in workshops, build in hackathons and get to know each other on game nights.</span></p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px"><a class="btn" href="../../public/iletisim.html"><span class="tr">Topluluğa katıl</span><span class="en" lang="en">Join the community</span><svg class="chv" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="3"><path d="M3 3.5 13 8 3 12.5"></path></svg></a><a class="btn ghost" href="../../public/duyurular.html"><span class="tr">Duyuruları gör</span><span class="en" lang="en">See announcements</span></a></div>
+</div>
+</section>
+<div class="wrap"><section class="stop r" data-stop="left"><i class="node" data-lit></i><div class="lit" data-lit><h2 style="font-size: clamp(38px, 4.8vw, 60px)"><a class="ttl" href="../../public/duyurular.html"><span class="tr">Duyurular</span><span class="en" lang="en">Announcements</span><svg class="chv" aria-hidden="true" width="30" height="30" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="3.4"><path d="M3 3.5 13 8 3 12.5"></path></svg></a></h2>
+<p style="margin: 16px 0 24px; font-size: 18px; color: var(--mut)"><span class="tr">Tanışma toplantısından hackathona, sıradaki buluşmalar burada.</span><span class="en" lang="en">From the welcome meeting to the hackathon, our next events are here.</span></p>
+<a class="row" href="../../public/duyurular.html" style="display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 16px 8px"><span style="font-weight: 700; color: var(--redtx)"><span class="tr">[TARİH]</span><span class="en" lang="en">[DATE]</span></span><span><strong style="display: block; font-size: 20px; line-height: 1.3; font-weight: 650"><span class="tr">Tanışma toplantısı</span><span class="en" lang="en">Welcome meeting</span></strong><span style="color: var(--mut); font-size: 16px"><span class="tr">[SAAT], [YER]</span><span class="en" lang="en">[TIME], [PLACE]</span></span></span></a><a class="row" href="../../public/duyurular.html" style="display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 16px 8px"><span style="font-weight: 700; color: var(--redtx)"><span class="tr">[TARİH]</span><span class="en" lang="en">[DATE]</span></span><span><strong style="display: block; font-size: 20px; line-height: 1.3; font-weight: 650"><span class="tr">Hackathon</span><span class="en" lang="en">Hackathon</span></strong><span style="color: var(--mut); font-size: 16px"><span class="tr">[SAAT], [YER]</span><span class="en" lang="en">[TIME], [PLACE]</span></span></span></a>
+<a class="more" href="../../public/duyurular.html" style="margin-top: 12px"><span class="tr">Tüm duyurular</span><span class="en" lang="en">All announcements</span><svg class="chv" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="3"><path d="M3 3.5 13 8 3 12.5"></path></svg></a></div></section></div>
+<div class="wrap"><section class="stop l" data-stop="right"><i class="node" data-lit></i><div class="lit" data-lit><h2 style="font-size: clamp(38px, 4.8vw, 60px)"><a class="ttl" href="../../public/bulten.html"><span class="tr">Bülten</span><span class="en" lang="en">Newsletter</span><svg class="chv" aria-hidden="true" width="30" height="30" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="3.4"><path d="M3 3.5 13 8 3 12.5"></path></svg></a></h2>
+<p style="margin: 16px 0 24px; font-size: 18px; color: var(--mut)"><span class="tr">HSD Türkiye'nin Medium yayınından son yazılar.</span><span class="en" lang="en">The latest from HSD Türkiye's Medium publication.</span></p><a class="row" href="https://medium.com/huawei-student-developers-turkiye/dev-bir-yapay-zek%C3%A2-modelini-telefona-nas%C4%B1l-s%C4%B1%C4%9Fd%C4%B1r%C4%B1rs%C4%B1n-edge-ainin-m%C3%BChendislik-taraf%C4%B1-7adba0025dcd" target="_blank" rel="noopener" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 15px 8px"><span><strong style="display: block; font-size: 19px; line-height: 1.35; font-weight: 620">Dev Bir Yapay Zekâ Modelini Telefona Nasıl Sığdırırsın? Edge AI’nin Mühendislik Tarafı</strong><span style="color: var(--mut); font-size: 16px">HSD - İstanbul Nişantaşı Üniversitesi</span></span><span style="flex: none; color: var(--mut)"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3H3v12h12v-4"></path><path d="M10 3h5v5"></path><path d="M15 3 8 10"></path></svg></span></a><a class="row" href="https://medium.com/huawei-student-developers-turkiye/bir-bilgisayar-do%C4%9Fru-cevab%C4%B1-nas%C4%B1l-bulur-d6a135018ace" target="_blank" rel="noopener" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 15px 8px"><span><strong style="display: block; font-size: 19px; line-height: 1.35; font-weight: 620">Bir Bilgisayar Doğru Cevabı Nasıl Bulur?</strong><span style="color: var(--mut); font-size: 16px">HSD Konya Teknik Üniversitesi</span></span><span style="flex: none; color: var(--mut)"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3H3v12h12v-4"></path><path d="M10 3h5v5"></path><path d="M15 3 8 10"></path></svg></span></a><a class="row" href="https://medium.com/huawei-student-developers-turkiye/bir-muhendis-tek-bir-alanda-uzmanlasmak-zorunda-mi-2d59b27397e1" target="_blank" rel="noopener" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 15px 8px"><span><strong style="display: block; font-size: 19px; line-height: 1.35; font-weight: 620">Bir Mühendis Tek Bir Alanda Uzmanlaşmak Zorunda mı?</strong><span style="color: var(--mut); font-size: 16px">HSD Fırat Üniversitesi</span></span><span style="flex: none; color: var(--mut)"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3H3v12h12v-4"></path><path d="M10 3h5v5"></path><path d="M15 3 8 10"></path></svg></span></a>
+<a class="more" href="../../public/bulten.html" style="margin-top: 12px"><span class="tr">Bültene git</span><span class="en" lang="en">Go to the newsletter</span><svg class="chv" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="3"><path d="M3 3.5 13 8 3 12.5"></path></svg></a></div></section></div>
+<div class="wrap"><section class="stop r" data-stop="left"><i class="node" data-lit></i><div class="lit" data-lit><h2 style="font-size: clamp(38px, 4.8vw, 60px)"><a class="ttl" href="../../public/ekibimiz.html"><span class="tr">Ekibimiz</span><span class="en" lang="en">Our team</span><svg class="chv" aria-hidden="true" width="30" height="30" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="3.4"><path d="M3 3.5 13 8 3 12.5"></path></svg></a></h2>
+<p style="margin: 16px 0 26px; font-size: 18px; color: var(--mut)"><span class="tr">Etkinlikleri planlayan, kapıda karşılayan ve soruları yanıtlayan ekiple tanış.</span><span class="en" lang="en">Meet the people who plan the events, greet you at the door and answer your questions.</span></p>
+<div style="display: flex; gap: 10px; overflow: hidden"><span style="width: 84px; height: 104px; flex: none; background: var(--alt); border: 1px solid var(--rule); display: grid; place-items: center"><svg aria-hidden="true" width="44" height="60" viewBox="0 0 44 60" fill="none" stroke="var(--fieldb)" stroke-width="3"><circle cx="22" cy="18" r="11"></circle><path d="M3 58C3 43 11 36 22 36S41 43 41 58"></path></svg></span><span style="width: 84px; height: 104px; flex: none; background: var(--alt); border: 1px solid var(--rule); display: grid; place-items: center"><svg aria-hidden="true" width="44" height="60" viewBox="0 0 44 60" fill="none" stroke="var(--fieldb)" stroke-width="3"><circle cx="22" cy="18" r="11"></circle><path d="M3 58C3 43 11 36 22 36S41 43 41 58"></path></svg></span><span style="width: 84px; height: 104px; flex: none; background: var(--alt); border: 1px solid var(--rule); display: grid; place-items: center"><svg aria-hidden="true" width="44" height="60" viewBox="0 0 44 60" fill="none" stroke="var(--fieldb)" stroke-width="3"><circle cx="22" cy="18" r="11"></circle><path d="M3 58C3 43 11 36 22 36S41 43 41 58"></path></svg></span><span style="width: 84px; height: 104px; flex: none; background: var(--alt); border: 1px solid var(--rule); display: grid; place-items: center"><svg aria-hidden="true" width="44" height="60" viewBox="0 0 44 60" fill="none" stroke="var(--fieldb)" stroke-width="3"><circle cx="22" cy="18" r="11"></circle><path d="M3 58C3 43 11 36 22 36S41 43 41 58"></path></svg></span><span style="width: 84px; height: 104px; flex: none; background: var(--alt); border: 1px solid var(--rule); display: grid; place-items: center"><svg aria-hidden="true" width="44" height="60" viewBox="0 0 44 60" fill="none" stroke="var(--fieldb)" stroke-width="3"><circle cx="22" cy="18" r="11"></circle><path d="M3 58C3 43 11 36 22 36S41 43 41 58"></path></svg></span></div>
+<a class="more" href="../../public/ekibimiz.html" style="margin-top: 18px"><span class="tr">Ekibi gör</span><span class="en" lang="en">See the team</span><svg class="chv" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="3"><path d="M3 3.5 13 8 3 12.5"></path></svg></a></div></section></div>
+<section class="wrap gm" id="oyunlar"><i data-stop="center" style="position: absolute; left: 50%; top: 10px"></i>
+<div class="gmg" style="align-items: end; margin-bottom: 44px"><h2 style="font-size: clamp(38px, 4.8vw, 60px)"><span class="tr">Oyun gecesi</span><span class="en" lang="en">Game night</span></h2><p style="font-size: 18px; color: var(--mut)"><span class="tr">Etkinliklerde hep birlikte oynadığımız iki oyun. İkisi de tarayıcıda, yeni sekmede açılır.</span><span class="en" lang="en">Two games we play together at events. Both run in the browser and open in a new tab.</span></p></div>
+<div class="lit" data-lit style="position: relative"><div class="gmg"><a class="game kh " href="https://hsd-sdu-quizz.vercel.app/" target="_blank" rel="noopener" style="padding: 34px 28px 28px">
+<span class="bar" aria-hidden="true"></span><i class="cf c0"></i><i class="cf c1"></i><i class="cf c2"></i><i class="cf c3"></i><i class="cf c4"></i><i class="cf c5"></i>
+<span style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px"><span><h3>Kahoot</h3><span style="display: block; margin-top: 10px; font-size: 18px"><span class="tr">Soru ekranda, süre işliyor.</span><span class="en" lang="en">The question is up. The clock is running.</span></span></span><span class="cnt" aria-hidden="true"><span>5<br>4<br>3<br>2<br>1</span></span></span>
+<span class="ans" aria-hidden="true"><div style="background: #FF6B5E">A<u style="width: 44%"></u></div><div style="background: #4DB8FF">B<u style="width: 58%"></u></div><div style="background: #FFC93C">C<u style="width: 52%"></u></div><div class="ok" style="background: #3DDC97">D<u style="width: 36%"></u><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#17093F" stroke-width="5"><path d="M4 16 12 24 26 6"></path></svg></div></span>
+<span style="display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 18px"><span><span class="tr">Yarışmaya gir</span><span class="en" lang="en">Join the quiz</span></span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3H3v12h12v-4"></path><path d="M10 3h5v5"></path><path d="M15 3 8 10"></path></svg></span>
+</a><a class="game vk " href="https://vampir-koylu-oyun.fly.dev/" target="_blank" rel="noopener" style="padding: 34px 28px 28px">
+<svg class="scene" viewBox="0 0 560 400" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+<circle class="mn" cx="462" cy="134" r="46"></circle>
+<g class="bat b1"><g transform="translate(0 128)"><path d="M0 10C8 0 14 2 18 8L20 4 22 8 24 4 26 8C30 2 36 0 44 10 38 8 34 11 32 15 28 11 25 13 22 18 19 13 16 11 12 15 10 11 6 8 0 10Z"></path></g></g><g class="bat b2"><g transform="translate(0 166) scale(.7)"><path d="M0 10C8 0 14 2 18 8L20 4 22 8 24 4 26 8C30 2 36 0 44 10 38 8 34 11 32 15 28 11 25 13 22 18 19 13 16 11 12 15 10 11 6 8 0 10Z"></path></g></g><g class="bat b3"><g transform="translate(0 92) scale(.55)"><path d="M0 10C8 0 14 2 18 8L20 4 22 8 24 4 26 8C30 2 36 0 44 10 38 8 34 11 32 15 28 11 25 13 22 18 19 13 16 11 12 15 10 11 6 8 0 10Z"></path></g></g>
+<path fill="#0A0918" d="M0 400V306L34 306V268L70 232 106 268V300H140V246L186 198 232 246V296H262V262L296 230 330 262V304H356V222L372 222V190L384 160 396 190V222L444 222V300H470V262L506 228 542 262V302H560V400Z"></path>
+<rect class="wn w1" x="60" y="268" width="20" height="26"></rect><rect class="wn w2" x="160" y="254" width="20" height="28"></rect><rect class="wn w3" x="194" y="254" width="20" height="28"></rect><rect class="wn w4" x="286" y="262" width="20" height="26"></rect><rect class="wn w5" x="496" y="262" width="20" height="26"></rect><rect class="wn w2" x="376" y="198" width="16" height="18"></rect>
+<g class="eyes" fill="#FF3B57"><path d="M400 250 420 258 418 266 406 264Z"></path><path d="M444 250 424 258 426 266 438 264Z"></path></g>
+</svg>
+<span style="max-width: 320px"><h3><span class="tr">Vampir Köylü</span><span class="en" lang="en">Vampire Villager</span></h3><span class="line2" style="margin-top: 10px; font-size: 18px"><span class="d"><span class="tr">Köy uykuya daldı.</span><span class="en" lang="en">The village is asleep.</span></span><span class="n" aria-hidden="true"><span class="tr">Biri uyanık.</span><span class="en" lang="en">Someone is awake.</span></span></span></span>
+<span style="display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 18px"><span><span class="tr">Köye gir</span><span class="en" lang="en">Enter the village</span></span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3H3v12h12v-4"></path><path d="M10 3h5v5"></path><path d="M15 3 8 10"></path></svg></span>
+</a></div><svg class="fork" aria-hidden="true" width="132" height="70" viewBox="0 0 132 70"><path d="M66 6 0 39"></path><path d="M66 6 132 39"></path></svg></div></section>
+<div class="wrap"><section class="prj"><i class="dash"></i><div aria-disabled="true"><h2 style="font-size: clamp(34px, 3.8vw, 48px); color: var(--mut); display: flex; flex-wrap: wrap; align-items: center; gap: 16px"><span class="tr">Projeler</span><span class="en" lang="en">Projects</span><span class="soon" style="letter-spacing: 0; font-size: 15px; padding: 8px 10px; font-stretch: 100%"><span class="tr">Yakında</span><span class="en" lang="en">Soon</span></span></h2><p style="margin-top: 14px; font-size: 18px; color: var(--mut)"><span class="tr">Hat buraya henüz ulaşmadı. İlk projeler çıkınca bu durak da açılacak.</span><span class="en" lang="en">The line hasn't reached here yet. This stop opens with our first projects.</span></p></div></section></div>
+</main>
+<section class="end"><div class="wrap" style="padding-top: 84px; padding-bottom: 84px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between"><h2 style="font-size: clamp(40px, 5.6vw, 76px); max-width: 760px"><span class="tr">Son durak: sen.</span><span class="en" lang="en">Last stop: you.</span></h2><a class="btn" href="../../public/iletisim.html" style="background: #FFFFFF; border-color: #FFFFFF; color: #A50C25; min-height: 64px; padding: 0 32px; font-size: 20px"><span class="tr">Bize yaz</span><span class="en" lang="en">Write to us</span><svg class="chv" aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="3"><path d="M3 3.5 13 8 3 12.5"></path></svg></a></div></section><footer class="ft"><div class="wrap" style="padding-top: 48px; padding-bottom: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 36px; font-size: 16px">
+<div style="display: grid; gap: 16px; align-content: start"><img class="lgt" src="../../public/assets/img/hsd-logo.png" alt="HSD, Huawei Student Developers" style="width: 150px; height: auto; "><img class="drk" src="../../public/assets/img/hsd-logo-white.png" alt="HSD, Huawei Student Developers" style="width: 150px; height: auto; "><p style="color: var(--mut)"><span class="tr">Süleyman Demirel Üniversitesi, Isparta</span><span class="en" lang="en">Süleyman Demirel University, Isparta</span></p></div>
+<div style="display: grid; align-content: start; justify-items: start"><a href="../../public/duyurular.html"><span class="tr">Duyurular</span><span class="en" lang="en">Announcements</span></a><a href="../../public/bulten.html"><span class="tr">Bülten</span><span class="en" lang="en">Newsletter</span></a><a href="../../public/ekibimiz.html"><span class="tr">Ekibimiz</span><span class="en" lang="en">Our team</span></a><a href="../../public/iletisim.html"><span class="tr">İletişim</span><span class="en" lang="en">Contact</span></a></div>
+<div style="display: grid; align-content: start; justify-items: start"><a href="https://hsd-sdu-quizz.vercel.app/" target="_blank" rel="noopener">Kahoot <svg aria-hidden="true" width="14" height="14" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3H3v12h12v-4"></path><path d="M10 3h5v5"></path><path d="M15 3 8 10"></path></svg></a><a href="https://vampir-koylu-oyun.fly.dev/" target="_blank" rel="noopener"><span class="tr">Vampir Köylü</span><span class="en" lang="en">Vampire Villager</span> <svg aria-hidden="true" width="14" height="14" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3H3v12h12v-4"></path><path d="M10 3h5v5"></path><path d="M15 3 8 10"></path></svg></a></div>
+<div style="display: grid; align-content: start; justify-items: start"><a href="https://hsdturkiye.com/" target="_blank" rel="noopener">HSD Türkiye <svg aria-hidden="true" width="14" height="14" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3H3v12h12v-4"></path><path d="M10 3h5v5"></path><path d="M15 3 8 10"></path></svg></a><a href="https://medium.com/huawei-student-developers-turkiye" target="_blank" rel="noopener">Medium <svg aria-hidden="true" width="14" height="14" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3H3v12h12v-4"></path><path d="M10 3h5v5"></path><path d="M15 3 8 10"></path></svg></a></div>
+</div></footer>
+<sc-if value="{{ entering }}" hint-placeholder-val="{{ false }}"><div class="wipe" aria-hidden="true"></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["auto","light","dark"],"default":"light"},"$preview":{"width":390,"height":4523}}'>
+class Component extends DCLogic {
+  startTheme = 'light';
+  startLang = 'tr';
+  state = { theme: null, lang: null, menu: false, entering: false };
+  save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  baseMount() {
+    const p = this.props.theme || this.startTheme;
+    const dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
+    const theme = p !== 'auto' ? p : (this.load('hsd-theme') || (dark ? 'dark' : 'light'));
+    const lang = this.startLang || this.load('hsd-lang') || 'tr';
+    const nav = Number(this.load('hsd-nav') || 0);
+    const entering = Date.now() - nav < 2500;
+    this.setState({ theme, lang, entering });
+    if (entering) { this.save('hsd-nav', '0'); this.tWipe = setTimeout(() => this.setState({ entering: false }), 900); }
+    this.onNav = (e) => { const a = e.target.closest && e.target.closest('a[href$=".html"]'); if (a) this.save('hsd-nav', String(Date.now())); };
+    document.addEventListener('click', this.onNav, true);
+  }
+  baseUnmount() { clearTimeout(this.tWipe); document.removeEventListener('click', this.onNav, true); }
+  baseVals() {
+    const pt = this.props.theme;
+    if (pt !== this.seenProp) { this.seenProp = pt; if (pt && pt !== 'auto') this.state.theme = pt; }
+    const theme = this.state.theme || (this.startTheme === 'auto' ? 'light' : this.startTheme);
+    const lang = this.state.lang || this.startLang || 'tr', tr = lang === 'tr';
+    return { theme, lang, entering: !!this.state.entering, menuOpen: this.state.menu ? '1' : '0',
+      langLabel: tr ? 'Switch to English' : 'Türkçeye geç',
+      themeLabel: theme === 'dark' ? (tr ? 'Aydınlık temaya geç' : 'Switch to light theme') : (tr ? 'Karanlık temaya geç' : 'Switch to dark theme'),
+      menuLabel: tr ? 'Menüyü aç veya kapat' : 'Open or close the menu',
+      toggleLang: () => { const n = tr ? 'en' : 'tr'; this.save('hsd-lang', n); this.setState({ lang: n }); },
+      toggleTheme: () => { const n = theme === 'dark' ? 'light' : 'dark'; this.save('hsd-theme', n); this.setState({ theme: n }); },
+      toggleMenu: () => this.setState({ menu: !this.state.menu }) };
+  }
+  componentDidMount() {
+    this.baseMount();
+    this.root = document.querySelector('[data-flow]');
+    if (!this.root) return;
+    this.still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.cur = 0;
+    this.kick = () => { if (!this.raf) this.raf = requestAnimationFrame(() => this.tick()); };
+    this.remeasure = () => { this.measure(); this.kick(); };
+    document.addEventListener('scroll', this.kick, true);
+    window.addEventListener('resize', this.remeasure);
+    if (window.ResizeObserver) { this.ro = new ResizeObserver(this.remeasure); this.ro.observe(this.root); }
+    this.measure();
+    this.tStart = setTimeout(() => { this.ready = true; this.kick(); }, this.still ? 0 : 600);
+  }
+  componentWillUnmount() {
+    this.baseUnmount(); clearTimeout(this.tStart); cancelAnimationFrame(this.raf);
+    document.removeEventListener('scroll', this.kick, true); window.removeEventListener('resize', this.remeasure);
+    if (this.ro) this.ro.disconnect();
+  }
+  // Hattin kose noktalari: logonun > ucu, sonra her durak.
+  measure() {
+    const el = this.root, r = el.getBoundingClientRect(), k = r.width / el.offsetWidth || 1;
+    const W = el.offsetWidth, H = el.offsetHeight, wide = W > 960;
+    const g = wide ? Math.max(40, (W - 1280) / 2 + 40) : 20, L = g, R = W - g;
+    const m = el.querySelector('[data-mark]');
+    let mx = 0, my = 0, n = m;
+    while (n && n !== el) { mx += n.offsetLeft; my += n.offsetTop; n = n.offsetParent; }
+    const tip = [mx + m.offsetWidth - 3, my + m.offsetHeight * 130 / 358];
+    const pts = [tip];
+    if (wide) {
+      pts.push([R, tip[1] + (R - tip[0]) * 0.5]);
+      el.querySelectorAll('[data-stop]').forEach((s) => {
+        const b = s.getBoundingClientRect(), side = s.getAttribute('data-stop');
+        pts.push([side === 'left' ? L : side === 'right' ? R : W / 2, (b.top + b.height / 2 - r.top) / k]);
+      });
+      pts.push([W / 2, H + 4]);
+    } else { pts.push([R, tip[1] + (R - tip[0]) * 0.5], [R, H + 4]); }
+    let len = 0; const cum = [0];
+    for (let i = 1; i < pts.length; i++) { len += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); cum.push(len); }
+    this.pts = pts; this.cum = cum; this.len = len; this.H = H;
+    const d = 'M' + pts.map((p) => p.map((v) => Math.round(v * 10) / 10).join(' ')).join('L');
+    el.querySelectorAll('.route path').forEach((p) => p.setAttribute('d', d));
+    el.querySelector('.route').style.setProperty('--len', Math.round(len));
+  }
+  lenAtY(y) {
+    const p = this.pts, c = this.cum;
+    if (y <= p[0][1]) return 0;
+    for (let i = 1; i < p.length; i++) if (y < p[i][1]) return c[i - 1] + (c[i] - c[i - 1]) * (y - p[i - 1][1]) / (p[i][1] - p[i - 1][1]);
+    return this.len;
+  }
+  // Hat basi, ekranin %60 cizgisini izler; sayfa sonunda ekranin altina iner.
+  tick() {
+    this.raf = 0;
+    const el = this.root, site = el.parentElement.getBoundingClientRect(), r = el.getBoundingClientRect();
+    const k = r.width / el.offsetWidth || 1, vh = window.innerHeight, max = site.height - vh;
+    const f = max > 4 ? Math.min(1, Math.max(0, -site.top / max)) : 1;
+    const goal = !this.ready ? 0 : (max <= 4 || this.still) ? this.H + 10 : (-r.top + vh * (0.6 + 0.4 * f)) / k;
+    const target = this.lenAtY(goal);
+    this.cur += (target - this.cur) * (this.still ? 1 : 0.09);
+    if (Math.abs(target - this.cur) < 1) this.cur = target;
+    const ink = el.querySelector('.route .ink');
+    ink.style.strokeDasharray = this.len; ink.style.strokeDashoffset = this.len - this.cur;
+    let y = this.pts[0][1];
+    for (let i = 1; i < this.pts.length; i++) if (this.cur >= this.cum[i - 1]) y = this.pts[i - 1][1] + (this.pts[i][1] - this.pts[i - 1][1]) * Math.min(1, (this.cur - this.cum[i - 1]) / (this.cum[i] - this.cum[i - 1]));
+    el.querySelectorAll('[data-lit]').forEach((n) => {
+      const b = n.getBoundingClientRect(), isNode = n.classList.contains('node');
+      const at = (b.top - r.top + (isNode ? b.height / 2 : Math.min(b.height * 0.35, 160))) / k;
+      n.setAttribute('data-on', y >= at - 4 ? '1' : '0');
+    });
+    if (this.cur !== target) this.kick();
+  }
+  renderVals() { return this.baseVals(); }
+}
+</script>
+</body>
+</html>
