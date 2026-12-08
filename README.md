@@ -21,6 +21,7 @@ hsd-website/
 │   ├── artboards/              Varyant artboard'lar: karanlık/EN, mobil, animasyon panoları
 │   ├── brand/                  Orijinal logo dosyaları
 │   └── EXPORT-README.md        Claude Design dışa aktarım notu
+├── vercel.json                 Yayın ayarları
 ├── package.json
 └── README.md
 ```
@@ -43,9 +44,9 @@ Sayfalar dosyadan (`file://`) açıldığında çalışmaz; tarayıcı betikleri
 
 Canlı adres: https://hsd-sdu.vercel.app (Vercel Hobby, ücretsiz plan)
 
-```bash
-vercel deploy --prod   # public/ klasörünü canlıya alır
-```
+Site GitHub reposuna bağlıdır: `main` dalına yapılan her push otomatik olarak canlıya çıkar.
+Diğer dallara yapılan push'lar ayrı bir önizleme adresi alır, canlı siteyi etkilemez.
 
 - `vercel.json` yalnızca `public/` klasörünü yayınlar ve temiz adresleri açar (`/bulten.html` → `/bulten`).
 - `.vercelignore` tasarım kaynaklarının (`design/`) ve yerel dosyaların yüklenmesini engeller.
+- Acil durumda elle yayın: `vercel deploy --prod`
